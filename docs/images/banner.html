@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source of banner.png. Render at 1280x480 with a device scale of 2. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Smokeglass banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #000;
+    color: #f4f5ff;
+    font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    height: 480px;
+    overflow: hidden;
+    position: relative;
+    width: 1280px;
+  }
+  .glow { background: radial-gradient(closest-side, rgb(88 101 242 / .55), transparent); height: 900px; position: absolute; right: -80px; top: -260px; width: 1100px; }
+  .floor { background: linear-gradient(90deg, #000 24%, transparent 58%); inset: 0; position: absolute; }
+  .stage { perspective: 1700px; position: absolute; right: -70px; top: 54px; width: 820px; }
+  .stage img {
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 -1px 0 0 rgb(255 255 255 / .35), 0 40px 90px rgb(0 0 0 / .9), 0 0 120px rgb(88 101 242 / .35);
+    display: block;
+    transform: rotateY(-17deg) rotateX(5deg) rotateZ(1.2deg);
+    transform-origin: left center;
+    width: 100%;
+  }
+  .words { left: 72px; position: absolute; top: 118px; width: 520px; }
+  .mark { display: block; height: 64px; margin: 0 0 22px -4px; width: 64px; }
+  h1 { font-size: 84px; font-weight: 700; letter-spacing: -.045em; line-height: .92; margin-left: -5px; }
+  p { color: #b9bdd9; font-size: 23px; letter-spacing: -.01em; line-height: 1.4; margin-top: 30px; }
+</style>
+<div class="glow"></div>
+<div class="stage"><img src="chat.png" alt=""></div>
+<div class="floor"></div>
+<div class="words">
+  <img class="mark" src="icon.svg" alt="">
+  <h1>Smokeglass</h1>
+  <p>Black glass, blurple glow.<br>A quiet dark theme for Discord.</p>
+</div>
+</html>

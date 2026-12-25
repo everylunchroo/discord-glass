@@ -1,0 +1,16 @@
+{
+  "name": "Smokeglass",
+  "version": "1.4.0",
+  "author": "everylunchroo",
+  "description": "Black glass, blurple glow. A quiet dark theme for Discord, built on Translucence.",
+  "repo": "everylunchroo/smokeglass",
+  "themeFile": "Smokeglass.theme.css",
+  "base": {
+    "name": "Translucence",
+    "author": "CapnKitten",
+    "repo": "CapnKitten/BetterDiscord",
+    "commit": "b90bb979f4fd7f18404b57a7144513a526d984d6",
+    "path": "Themes/Translucence/css/source.css",
+    "sha256": "c8a6197c5b39d01909a145d43f0cb0411a4efb1ac005e60687fe81845ddfe1b4"
+  }
+}

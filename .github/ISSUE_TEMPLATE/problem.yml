@@ -1,0 +1,42 @@
+name: The program does not work
+description: Install, update, repair or remove went wrong, or Discord does not start.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Never post your Discord token, email or settings files. Hide names and messages in pictures."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: list
+    attributes:
+      label: Your Discord apps
+      description: "Run `Smokeglass.exe list` in the folder with the program and paste the result."
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Smokeglass version
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10, Windows 11 on ARM]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "The last lines of the log in `%LOCALAPPDATA%\\Smokeglass`. Replace your Windows user name if it appears."
+      render: text

@@ -1,0 +1,46 @@
+name: Something looks wrong
+description: A part of Discord is unreadable, misplaced or not themed.
+labels: [theme]
+body:
+  - type: textarea
+    id: where
+    attributes:
+      label: Where is it?
+      description: Say how to get there in Discord, and what looks wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Paste a picture here. Hide names, messages and account details first.
+    validations:
+      required: true
+  - type: dropdown
+    id: discord
+    attributes:
+      label: Which Discord?
+      options: [Stable, PTB, Canary, Development, Vesktop, Equibop]
+    validations:
+      required: true
+  - type: dropdown
+    id: mod
+    attributes:
+      label: Client mod
+      options: [None, Vencord, Equicord, BetterDiscord]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Smokeglass version
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: alone
+    attributes:
+      label: Check
+      options:
+        - label: It still looks wrong with other themes and custom CSS switched off.
+          required: true

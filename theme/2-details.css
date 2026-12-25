@@ -1,0 +1,225 @@
+/* --- TOOLTIPS (White text on black) --- */
+[class*="tooltip"] {
+    --pc-in-tooltip: 1;
+
+    background-color: #000000 !important;
+}
+
+/* Same elements as "[class*="tooltip"] *", without the cost. A substring ancestor defeats Blink's
+   ancestor bloom filter, so that form walked every element's whole ancestor chain on each restyle.
+   The flag inherits to every descendant, and a style query only reads the parent's computed value.
+   :not(.pc-never) restores the (0,1,0) specificity the !important declarations had. */
+@container style(--pc-in-tooltip: 1) {
+    :not(.pc-never) {
+        color: #ffffff !important;
+        --text-normal: #ffffff !important;
+        --text-muted: #ffffff !important;
+    }
+}
+
+[class*="tooltipContent"] {
+    color: #ffffff !important;
+    --text-normal: #ffffff !important;
+    --text-muted: #ffffff !important;
+}
+
+/* --- USER & GROUP MENTIONS (Tight Letter Glow) --- */
+[class*="messageContent"] .mention {
+    --mention-foreground: #5865f2 !important;
+    --mention-background: rgba(88, 101, 242, 0.15) !important;
+    color: var(--mention-foreground) !important;
+    background: var(--mention-background) !important;
+    border-radius: 4px;
+    padding: 0 2px;
+    font-weight: 600 !important;
+
+    /* This hugs the letters instead of making a big box */
+    filter: drop-shadow(0 0 3px rgba(88, 101, 242, 0.6)) !important;
+    box-shadow: none !important; /* Removes the "spreading" box effect */
+}
+
+/* Hover state */
+[class*="messageContent"] .mention:hover {
+    --mention-foreground: #ffffff !important;
+    --mention-background: #5865f2 !important;
+    filter: drop-shadow(0 0 5px rgba(88, 101, 242, 0.8)) !important;
+}
+/* --- HOME BUTTON (Black bg, white icon, white glow) --- */
+[class*="tutorialContainer"] [class*="childWrapper"] svg path {
+    fill: #ffffff !important;
+}
+
+/* --- ADD SERVER / EXPLORE BUTTONS (Fixing "Fat Box") --- */
+[class*="circleIconButton"], 
+[class*="circleIconButton"] [class*="wrapper"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+}
+[class*="circleIconButton"] svg path {
+    fill: #23a559 !important;
+}
+[class*="circleIconButton"]:hover {
+    background-color: #23a559 !important;
+}
+[class*="circleIconButton"]:hover svg path {
+    fill: #ffffff !important;
+}
+
+/* --- BADGES & PINGS (Discord Red) --- */
+[class*="lowerBadge"] [class*="numberBadge"] {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 6px rgba(237, 66, 69, 0.5), 0 0 12px rgba(237, 66, 69, 0.3) !important;
+    border: none !important;
+}
+
+/* --- MISC UI ELEMENTS --- */
+[class*="unreadMentionsBar"] {
+    background-color: #ed4245 !important;
+    box-shadow: 0 2px 4px rgba(237, 66, 69, 0.2) !important;
+}
+[class*="unreadMentionsBar"] [class*="text"] {
+    color: #ffffff !important;
+}
+[class*="mentioned"] {
+    border-color: #5865F2 !important;
+    box-shadow: 0 0 10px #5865F2, 0 0 20px rgba(88, 101, 242, 0.7) !important;
+    background-color: transparent !important;
+}
+[class*="speaking"] {
+    box-shadow: inset 0 0 0 2px #23a559 !important;
+}
+
+/* Fix Server Acronym (the letters like "O") background */
+[class*="childWrapper"][class*="acronym"] {
+    background-color: #000000 !important; /* Forces black background */
+    color: #ffffff !important;           /* Forces white text */
+    border-radius: var(--app-radius, 10px) !important;
+}
+
+/* Optional: Add a subtle glow so it doesn't vanish into the background */
+[class*="childWrapper"][class*="acronym"] {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Hover effect to make it pop */
+[class*="childWrapper"][class*="acronym"]:hover {
+    background-color: #1a1a1a !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Tighter, sharper Home Button glow */
+[class*="tutorialContainer"] [class*="childWrapper"] {
+    background-color: #000000 !important;
+    border-radius: var(--app-radius, 10px) !important;
+    box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.2) !important;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)) !important;
+}
+
+/* Pinned DMs and private channel headers stay readable */
+[class*="privateChannelsHeaderContainer"] [class*="headerText"],
+[class*="privateChannelsHeaderContainer"] {
+    color: #ffffff !important;
+}
+
+/* Fix the arrow icon color next to the text */
+[class*="privateChannelsHeaderContainer"] svg {
+    color: #ffffff !important;
+}
+
+/* Fix "new" badge color to Discord Red */
+[class*="badge"][data-text-variant="eyebrow"] {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    padding: 0 4px !important;
+    border-radius: 4px !important;
+    text-transform: uppercase !important;
+}
+
+/* Add subtle border and glow to embeds */
+[class*="grid_XyW1ZT"] {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Optional: Make the title color pop slightly to help visibility */
+[class*="embedTitle"] {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Fix New Messages Bar (Blue Glow) */
+[class*="newMessagesBar"] {
+    background-color: #5865F2 !important; /* Solid Blurple */
+    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.5) !important;
+    border-radius: 0 0 8px 8px !important; /* Rounds the bottom corners */
+    border: none !important;
+}
+
+/* Fix text and icon colors inside the bar */
+[class*="newMessagesBar"] [class*="span"],
+[class*="newMessagesBar"] [class*="markAsReadText"],
+[class*="newMessagesBar"] svg {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Hover effect for the "Mark As Read" button */
+[class*="barButtonAlt"]:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 4px;
+}
+
+/* Unread "New" pill at the end of the red line. The unread mark in the direct message list has the same name and keeps its own look. */
+[class*="unreadPill"]:not([class*="privateChannels"] *) {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 10px rgba(237, 66, 69, 0.5) !important;
+    padding: 0 4px !important;
+    height: 13px !important;
+    line-height: 13px !important;
+}
+
+/* Fix the little pointed "cap" on the left of the pill */
+[class*="unreadPillCapStroke"] {
+    color: #ed4245 !important;
+    fill: #ed4245 !important;
+}
+
+/* Fix Checkbox background and glow */
+[class*="checkboxIndicator"] {
+    background-color: #5865F2 !important; /* Solid Discord Blue */
+    border-radius: 4px !important;
+    box-shadow: 0 0 8px rgba(88, 101, 242, 0.5) !important;
+}
+
+/* Fix the Checkmark icon (the tick) */
+[class*="checkStroke"], 
+[class*="checkmark"] {
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)) !important;
+}
+
+/* Optional: Make it grey when unchecked so it's not always glowing */
+[class*="checkboxWrapper"]:not([class*="checked"]) [class*="checkboxIndicator"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+}
+
+/* --- APP TAG SLIM FIX --- */
+[class*="botTagRegular"], [class*="botTagCozy"] {
+    background: transparent !important;
+    border: 1px solid #5865f2 !important;
+    color: #5865f2 !important;
+    height: 14px !important;
+    padding: 0 4px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+}
