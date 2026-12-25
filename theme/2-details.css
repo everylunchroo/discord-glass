@@ -1,6 +1,6 @@
 /* --- TOOLTIPS (White text on black) --- */
 [class*="tooltip"] {
-    --pc-in-tooltip: 1;
+    --dg-in-tooltip: 1;
 
     background-color: #000000 !important;
 }
@@ -8,9 +8,9 @@
 /* Same elements as "[class*="tooltip"] *", without the cost. A substring ancestor defeats Blink's
    ancestor bloom filter, so that form walked every element's whole ancestor chain on each restyle.
    The flag inherits to every descendant, and a style query only reads the parent's computed value.
-   :not(.pc-never) restores the (0,1,0) specificity the !important declarations had. */
-@container style(--pc-in-tooltip: 1) {
-    :not(.pc-never) {
+   :not(.dg-never) restores the (0,1,0) specificity the !important declarations had. */
+@container style(--dg-in-tooltip: 1) {
+    :not(.dg-never) {
         color: #ffffff !important;
         --text-normal: #ffffff !important;
         --text-muted: #ffffff !important;

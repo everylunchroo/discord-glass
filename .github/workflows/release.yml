@@ -28,16 +28,16 @@ jobs:
           node scripts/build-theme.mjs --check
       - name: Test
         run: |
-          node --test tests/loader.test.mjs
+          node --test tests/loader.test.mjs tests/former-name.test.mjs
           if ($LASTEXITCODE) { exit 1 }
-          dotnet test tests/Smokeglass.Tests --nologo
+          dotnet test tests/DiscordGlass.Tests --nologo
       - name: Build
-        run: dotnet build src/Smokeglass -c Release --nologo
+        run: dotnet build src/DiscordGlass -c Release --nologo
       - name: Collect files
         shell: bash
         run: |
-          cp src/Smokeglass/bin/Release/net462/Smokeglass.exe dist/Smokeglass.theme.css dist/manifest.json out/
-          node scripts/winget.mjs out/Smokeglass.exe winget
+          cp src/DiscordGlass/bin/Release/net462/DiscordGlass.exe dist/* out/
+          node scripts/winget.mjs out/DiscordGlass.exe winget
           7z a out/winget-manifest.zip ./winget/*.yaml
           cd out && sha256sum * > ../SHA256SUMS.txt && mv ../SHA256SUMS.txt .
           cat SHA256SUMS.txt
@@ -49,4 +49,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --title "Smokeglass ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" out/* --title "Discord Glass ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag

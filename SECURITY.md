@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Please do not open a public issue. Use [Report a vulnerability](https://github.com/everylunchroo/smokeglass/security/advisories/new) instead. Only the maintainers can read it. Expect a first answer within a week.
+Please do not open a public issue. Use [Report a vulnerability](https://github.com/everylunchroo/discord-glass/security/advisories/new) instead. Only the maintainers can read it. Expect a first answer within a week.
 
 Fixes go into the newest release only.
 

@@ -25,19 +25,19 @@ jobs:
       - name: Theme is built
         run: node scripts/build-theme.mjs --check
       - name: Test the loader
-        run: node --test tests/loader.test.mjs
+        run: node --test tests/loader.test.mjs tests/former-name.test.mjs
       - name: Test the program
-        run: dotnet test tests/Smokeglass.Tests --nologo
+        run: dotnet test tests/DiscordGlass.Tests --nologo
       - name: Build
-        run: dotnet build src/Smokeglass -c Release --nologo
+        run: dotnet build src/DiscordGlass -c Release --nologo
       - name: The program starts
         run: |
-          $exe = 'src/Smokeglass/bin/Release/net462/Smokeglass.exe'
+          $exe = 'src/DiscordGlass/bin/Release/net462/DiscordGlass.exe'
           $run = Start-Process $exe -ArgumentList 'list', '--root', "$env:RUNNER_TEMP\pc" -Wait -PassThru
           if ($run.ExitCode -ne 0) { exit 1 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Smokeglass
+          name: DiscordGlass
           path: |
-            src/Smokeglass/bin/Release/net462/Smokeglass.exe
+            src/DiscordGlass/bin/Release/net462/DiscordGlass.exe
             dist/

@@ -1,0 +1,772 @@
+/**
+ * @name Discord Glass
+ * @author everylunchroo
+ * @version 1.5.0
+ * @description Black glass, blurple glow. A quiet dark theme for Discord, built on Translucence.
+ * @source https://github.com/everylunchroo/discord-glass
+ * @website https://github.com/everylunchroo/discord-glass
+ * @updateUrl https://raw.githubusercontent.com/everylunchroo/discord-glass/main/dist/DiscordGlass.theme.css
+ */
+
+/* Base theme: Translucence by CapnKitten, https://github.com/CapnKitten/BetterDiscord. Loaded from its author's repository, not copied here. */
+@import url("https://cdn.jsdelivr.net/gh/CapnKitten/BetterDiscord@b90bb979f4fd7f18404b57a7144513a526d984d6/Themes/Translucence/css/source.css");
+
+/* Settings read by the Translucence base theme. Change the look here first. */
+:root {
+    /* App: solid black behind the glass. Any CSS image or colour works. */
+    --app-bg: #000;
+    --app-blur: 4px;
+    --app-margin: 8px;
+    --app-radius: 10px;
+
+    /* Accent: Discord blurple (#5865f2) */
+    --accent-hue: 235;
+    --accent-saturation: 86%;
+    --accent-lightness: 65%;
+    --accent-opacity: 1;
+    --accent-text-color: hsl(0, 0%, 100%);
+
+    /* Panels */
+    --sidebar-color: hsl(0, 0%, 0%, 0.4);
+    --main-content-color: hsl(0, 0%, 0%, 0.2);
+    --card-color: hsl(0, 0%, 0%, 0.4);
+    --card-color-hover: hsl(0, 0%, 0%, 0.5);
+    --card-color-select: hsl(0, 0%, 0%, 0.7);
+
+    /* Messages and replies */
+    --message-color: hsl(0, 0%, 0%, 0.4);
+    --message-radius: 8px;
+    --message-padding-top: 8px;
+    --message-padding-side: 8px;
+    --reply-hue: 235;
+    --reply-saturation: 86%;
+    --reply-lightness: 65%;
+    --reply-opacity: 1;
+
+    /* Message box */
+    --textarea-color: 255, 255, 255;
+    --textarea-alpha: 0.1;
+    --textarea-alpha-focus: 0.15;
+    --textarea-text-color: hsl(0, 0%, 100%);
+    --textarea-radius: 22px;
+
+    /* Buttons. The base feeds --button-padding into padding-inline, so it must be one length. */
+    --button-height: 32px;
+    --button-padding: 16px;
+    --button-action-color: hsl(0, 0%, 0%);
+    --button-radius: 16px;
+}
+
+@supports (color: color-mix(in lch, red, blue)) {
+    .visual-refresh .theme-dark,
+    .visual-refresh.theme-dark {
+        --text-primary: hsl(0, 0%, 100%);
+        --text-secondary: hsl(0, 0%, 77%);
+        --channels-default: hsl(0, 0%, 62%);
+        --channel-icon: hsl(0, 0%, 62%);
+        --icon-primary: hsl(0, 0%, 96%);
+        --icon-secondary: hsl(0, 0%, 84%);
+        --icon-tertiary: hsl(0, 0%, 71%);
+        --interactive-normal: hsl(0, 0%, 79%);
+        --interactive-hover: hsl(0, 0%, 91%);
+        --interactive-active: hsl(0, 0%, 100%);
+        --interactive-muted: hsl(0, 0%, 43%);
+        --background-modifier-hover: hsl(0, 0%, 100%, 0.075);
+        --background-modifier-selected: hsl(0, 0%, 100%, 0.125);
+    }
+}
+
+/* --- TOOLTIPS (White text on black) --- */
+[class*="tooltip"] {
+    --dg-in-tooltip: 1;
+
+    background-color: #000000 !important;
+}
+
+/* Same elements as "[class*="tooltip"] *", without the cost. A substring ancestor defeats Blink's
+   ancestor bloom filter, so that form walked every element's whole ancestor chain on each restyle.
+   The flag inherits to every descendant, and a style query only reads the parent's computed value.
+   :not(.dg-never) restores the (0,1,0) specificity the !important declarations had. */
+@container style(--dg-in-tooltip: 1) {
+    :not(.dg-never) {
+        color: #ffffff !important;
+        --text-normal: #ffffff !important;
+        --text-muted: #ffffff !important;
+    }
+}
+
+[class*="tooltipContent"] {
+    color: #ffffff !important;
+    --text-normal: #ffffff !important;
+    --text-muted: #ffffff !important;
+}
+
+/* --- USER & GROUP MENTIONS (Tight Letter Glow) --- */
+[class*="messageContent"] .mention {
+    --mention-foreground: #5865f2 !important;
+    --mention-background: rgba(88, 101, 242, 0.15) !important;
+    color: var(--mention-foreground) !important;
+    background: var(--mention-background) !important;
+    border-radius: 4px;
+    padding: 0 2px;
+    font-weight: 600 !important;
+
+    /* This hugs the letters instead of making a big box */
+    filter: drop-shadow(0 0 3px rgba(88, 101, 242, 0.6)) !important;
+    box-shadow: none !important; /* Removes the "spreading" box effect */
+}
+
+/* Hover state */
+[class*="messageContent"] .mention:hover {
+    --mention-foreground: #ffffff !important;
+    --mention-background: #5865f2 !important;
+    filter: drop-shadow(0 0 5px rgba(88, 101, 242, 0.8)) !important;
+}
+/* --- HOME BUTTON (Black bg, white icon, white glow) --- */
+[class*="tutorialContainer"] [class*="childWrapper"] svg path {
+    fill: #ffffff !important;
+}
+
+/* --- ADD SERVER / EXPLORE BUTTONS (Fixing "Fat Box") --- */
+[class*="circleIconButton"], 
+[class*="circleIconButton"] [class*="wrapper"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+}
+[class*="circleIconButton"] svg path {
+    fill: #23a559 !important;
+}
+[class*="circleIconButton"]:hover {
+    background-color: #23a559 !important;
+}
+[class*="circleIconButton"]:hover svg path {
+    fill: #ffffff !important;
+}
+
+/* --- BADGES & PINGS (Discord Red) --- */
+[class*="lowerBadge"] [class*="numberBadge"] {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 6px rgba(237, 66, 69, 0.5), 0 0 12px rgba(237, 66, 69, 0.3) !important;
+    border: none !important;
+}
+
+/* --- MISC UI ELEMENTS --- */
+[class*="unreadMentionsBar"] {
+    background-color: #ed4245 !important;
+    box-shadow: 0 2px 4px rgba(237, 66, 69, 0.2) !important;
+}
+[class*="unreadMentionsBar"] [class*="text"] {
+    color: #ffffff !important;
+}
+[class*="mentioned"] {
+    border-color: #5865F2 !important;
+    box-shadow: 0 0 10px #5865F2, 0 0 20px rgba(88, 101, 242, 0.7) !important;
+    background-color: transparent !important;
+}
+[class*="speaking"] {
+    box-shadow: inset 0 0 0 2px #23a559 !important;
+}
+
+/* Fix Server Acronym (the letters like "O") background */
+[class*="childWrapper"][class*="acronym"] {
+    background-color: #000000 !important; /* Forces black background */
+    color: #ffffff !important;           /* Forces white text */
+    border-radius: var(--app-radius, 10px) !important;
+}
+
+/* Optional: Add a subtle glow so it doesn't vanish into the background */
+[class*="childWrapper"][class*="acronym"] {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Hover effect to make it pop */
+[class*="childWrapper"][class*="acronym"]:hover {
+    background-color: #1a1a1a !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Tighter, sharper Home Button glow */
+[class*="tutorialContainer"] [class*="childWrapper"] {
+    background-color: #000000 !important;
+    border-radius: var(--app-radius, 10px) !important;
+    box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.2) !important;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)) !important;
+}
+
+/* Pinned DMs and private channel headers stay readable */
+[class*="privateChannelsHeaderContainer"] [class*="headerText"],
+[class*="privateChannelsHeaderContainer"] {
+    color: #ffffff !important;
+}
+
+/* Fix the arrow icon color next to the text */
+[class*="privateChannelsHeaderContainer"] svg {
+    color: #ffffff !important;
+}
+
+/* Fix "new" badge color to Discord Red */
+[class*="badge"][data-text-variant="eyebrow"] {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    padding: 0 4px !important;
+    border-radius: 4px !important;
+    text-transform: uppercase !important;
+}
+
+/* Add subtle border and glow to embeds */
+[class*="grid_XyW1ZT"] {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Optional: Make the title color pop slightly to help visibility */
+[class*="embedTitle"] {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Fix New Messages Bar (Blue Glow) */
+[class*="newMessagesBar"] {
+    background-color: #5865F2 !important; /* Solid Blurple */
+    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.5) !important;
+    border-radius: 0 0 8px 8px !important; /* Rounds the bottom corners */
+    border: none !important;
+}
+
+/* Fix text and icon colors inside the bar */
+[class*="newMessagesBar"] [class*="span"],
+[class*="newMessagesBar"] [class*="markAsReadText"],
+[class*="newMessagesBar"] svg {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Hover effect for the "Mark As Read" button */
+[class*="barButtonAlt"]:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 4px;
+}
+
+/* Unread "New" pill at the end of the red line. The unread mark in the direct message list has the same name and keeps its own look. */
+[class*="unreadPill"]:not([class*="privateChannels"] *) {
+    background-color: #ed4245 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 10px rgba(237, 66, 69, 0.5) !important;
+    padding: 0 4px !important;
+    height: 13px !important;
+    line-height: 13px !important;
+}
+
+/* Fix the little pointed "cap" on the left of the pill */
+[class*="unreadPillCapStroke"] {
+    color: #ed4245 !important;
+    fill: #ed4245 !important;
+}
+
+/* Fix Checkbox background and glow */
+[class*="checkboxIndicator"] {
+    background-color: #5865F2 !important; /* Solid Discord Blue */
+    border-radius: 4px !important;
+    box-shadow: 0 0 8px rgba(88, 101, 242, 0.5) !important;
+}
+
+/* Fix the Checkmark icon (the tick) */
+[class*="checkStroke"], 
+[class*="checkmark"] {
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)) !important;
+}
+
+/* Optional: Make it grey when unchecked so it's not always glowing */
+[class*="checkboxWrapper"]:not([class*="checked"]) [class*="checkboxIndicator"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+}
+
+/* --- APP TAG SLIM FIX --- */
+[class*="botTagRegular"], [class*="botTagCozy"] {
+    background: transparent !important;
+    border: 1px solid #5865f2 !important;
+    color: #5865f2 !important;
+    height: 14px !important;
+    padding: 0 4px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+}
+
+/*
+ * Performance rules (measured in Discord's renderer with Blink selector stats and restyle counts):
+ * - Never put [class*=...] inside :has(). Blink cannot narrow :has() invalidation for a substring
+ *   class test, so every class change anywhere re-checks it; four such rules made each class
+ *   change restyle 7x more elements. Use exact class tokens inside :has() instead.
+ * - Give every :has() subject a cheap leading test (a tag, [class*=...] or attribute) so Blink
+ *   rejects most elements before running the :has() search.
+ * - Avoid a bare ":is(a, b)" or "*" as the rightmost compound; list the selectors separately so
+ *   each one lands in Blink's attribute bucket instead of being tried against every element.
+ */
+
+:root {
+    --dg-blue: oklch(57.74% 0.2091 273.85deg);
+    --dg-red: oklch(63.18% 0.2075 24.57deg);
+    --dg-green: oklch(63.68% 0.1561 151.97deg);
+    --dg-text: oklch(97.73% 0.0053 286.3deg);
+    --dg-glass: oklch(18.9% 0.0143 278.57deg / 78%);
+    --dg-glass-hover: oklch(23.33% 0.0195 275.95deg / 90%);
+    --dg-border: oklch(97.73% 0.0053 286.3deg / 14%);
+    --dg-blue-glow: 0 0 6px oklch(57.74% 0.2091 273.85deg / 50%), 0 0 12px oklch(57.74% 0.2091 273.85deg / 30%);
+    --dg-red-glow: 0 0 6px oklch(63.18% 0.2075 24.57deg / 50%), 0 0 12px oklch(63.18% 0.2075 24.57deg / 30%);
+    --dg-tint: oklch(97.73% 0.0053 286.3deg / 8%);
+    --dg-tint-hover: oklch(97.73% 0.0053 286.3deg / 15%);
+    --dg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Translucence sizes .container_rfDq2B as a 36px search bar, but Discord now uses that class for the whole GIF panel, which hid every GIF. */
+#gif-picker-tab-panel {
+    height: auto;
+    min-height: auto;
+}
+
+/* Icon-only buttons (profile ..., cancel request, modal close) get no inline padding so the icon keeps its 16px. */
+[class*="button_F7qvhY"]:not([class*="hasText_"]) {
+    --button-padding: 0;
+}
+
+/* Destructive buttons (Remove Icon, Delete, Block): Discord's critical-secondary is red text on a faint red fill; make every one solid red with a white label and icon. */
+[class*="button_F7qvhY"][class*="critical-"] {
+    --button-background: var(--dg-red);
+    --button-text-color: var(--dg-text);
+
+    box-shadow: var(--dg-red-glow) !important;
+}
+
+[class*="button_F7qvhY"][class*="critical-"] svg path {
+    fill: currentcolor !important;
+}
+
+/* Search clear X and other buttons inside inputs fell through to Translucence's filled accent square; keep them a bare icon. */
+[class*="button_F7qvhY"][class*="clearButton_"],
+[class*="button_F7qvhY"][class*="input-accessory_"] {
+    --button-background: transparent;
+    --button-text-color: var(--interactive-normal);
+
+    box-shadow: none !important;
+}
+
+[class*="button_F7qvhY"][class*="clearButton_"]:hover,
+[class*="button_F7qvhY"][class*="input-accessory_"]:hover {
+    --button-text-color: var(--interactive-hover);
+}
+
+/* Nitro buttons: Discord puts a white fill under the text, which this theme makes white too. */
+[class*="expressive_"] > [class*="expressiveFill_"] {
+    display: none !important;
+}
+
+/* Secondary buttons over media (image viewer, banners) fell through to the accent fill; give them the glass treatment. */
+[class*="button_F7qvhY"][class*="overlay-secondary_"] {
+    --button-background: var(--dg-glass);
+    --button-text-color: var(--dg-text);
+}
+
+/* Stream spectators popout: Discord bumps the label to 14px white; make it a quiet 12px section label on a glass card with room for the avatars. */
+[class*="scroller_Xa_Vtp"] {
+    backdrop-filter: blur(16px) saturate(135%);
+    background: var(--dg-glass) !important;
+    border: 1px solid var(--dg-border);
+    border-radius: 12px !important;
+    padding: 10px 14px 12px !important;
+}
+
+[class*="memberListHeader_Xa_Vtp"] {
+    color: var(--text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    line-height: 16px !important;
+    margin: 0 0 6px !important;
+}
+
+[class*="memberListItem_Xa_Vtp"] {
+    border-radius: 8px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern -- exact Discord tokens keep :has() cheap */
+[class*="switchIndicator_"]:has(.thumb_9AraPt[style="left: 24px;"]) {
+    box-shadow: var(--dg-blue-glow) !important;
+}
+
+/* Title bar: Discord's own Inbox, Help and staff DevTools buttons. */
+[class*="trailing_"] > [class*="iconWrapper"]:has([aria-label="Inbox"]),
+[class*="trailing_"] > a:has([aria-label="Help"]),
+[class*="trailing_"] > div:not([class]):has(> [aria-label="DevTools"]),
+[class*="trailing_"] > [aria-label="DevTools"] {
+    display: none !important;
+}
+
+/* No NEW promos on Shop or unread jump pills on the server rail. */
+[class*="guilds"] [class*="newBadge"],
+[class*="guilds"] [class*="unreadMentionsIndicator"],
+[class*="privateChannels"] a[href="/shop"] [class*="newBadge"] {
+    display: none !important;
+}
+
+/* Quest surfaces: the account-panel quest bar and the Orbs hero on the Quests page. */
+[class*="panels_"] [class*="mask_"]:has([data-testid="quest-bar-container"]),
+[class*="heroWrapper_ZTJWQo"] {
+    display: none !important;
+}
+
+/* New Message picker: the server icons already show mutual servers. */
+[class*="mutualGuildCount_"] {
+    display: none !important;
+}
+
+/* One notification treatment for server pings, Friends, Message Requests, and Pending. */
+[class*="numberBadge"] {
+    background: var(--dg-red) !important;
+    border: 0 !important;
+    box-shadow: var(--dg-red-glow) !important;
+    color: var(--dg-text) !important;
+}
+
+/* Remove navigation and promotional controls that are not used. */
+[class*="privateChannels"] [class*="channel"]:has([aria-label="Nitro Home"]),
+[class*="privateChannels"] [class*="channel"]:has(> a[href="/store"]),
+[class*="privateChannels"] [aria-label="Nitro Home"],
+[class*="privateChannels"] a[href="/store"],
+[aria-label="New Group DM"],
+[class*="nowPlayingColumn"] {
+    display: none !important;
+}
+
+[class*="peopleColumn"] {
+    max-width: none !important;
+}
+
+/*
+ * Discord's hashed class tokens below are deliberate: :has() needs exact classes to stay cheap (see the
+ * performance rules at the top). They are every token in Discord's stylesheets containing
+ * friendNoteTextArea, starting with note_, or containing appWidgetPreview; re-resolve them if Discord
+ * rotates these hashes.
+ */
+/* stylelint-disable selector-class-pattern */
+
+/* Remove the complete private profile note section, including its heading. */
+:is(.user-profile-modal, .user-profile-modal-v2) [class*="section"]:has(.friendNoteTextArea_jF-DiS),
+:is(.user-profile-modal, .user-profile-modal-v2) [class*="section"]:has(:is(.note_hm_rAU, .note_jScFSg, .note_tbp_0j, .note_vW8dhG, .note_A7qlid, .note_iJqEWm, .note_nr7Zul) textarea) {
+    display: none !important;
+}
+
+/* Keep custom game widget media inside its activity card. */
+.user-profile-modal-v2 [class*="card_"]:has(:is(.appWidgetPreview_Bu4Al8, .appWidgetPreview_NJVMoP)) {
+    isolation: isolate;
+    overflow: hidden !important;
+}
+
+/* stylelint-enable selector-class-pattern */
+
+.user-profile-modal-v2 [class*="appWidgetPreview"] {
+    border-radius: 10px !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    width: 100% !important;
+}
+
+.user-profile-modal-v2 [class*="appWidgetPreview"] :is(img, video, canvas) {
+    display: block;
+    max-width: 100% !important;
+    object-fit: cover;
+}
+
+/* Friend request actions use the same semantic blue and red language as the rest of the theme. */
+[class*="peopleListItem"] [class*="actionButton"] {
+    backdrop-filter: blur(14px) saturate(135%);
+    background: var(--dg-glass) !important;
+    border: 1px solid var(--dg-border) !important;
+    box-shadow: inset 0 1px 0 oklch(97.73% 0.0053 286.3deg / 8%) !important;
+    color: var(--dg-text) !important;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+[class*="peopleListItem"] [class*="actionAccept"] {
+    background: color-mix(in oklab, var(--dg-blue) 82%, transparent) !important;
+    box-shadow: var(--dg-blue-glow), inset 0 1px 0 oklch(97.73% 0.0053 286.3deg / 16%) !important;
+}
+
+[class*="peopleListItem"] [class*="actionDeny"] {
+    background: color-mix(in oklab, var(--dg-red) 78%, transparent) !important;
+    box-shadow: var(--dg-red-glow), inset 0 1px 0 oklch(97.73% 0.0053 286.3deg / 14%) !important;
+}
+
+[class*="peopleListItem"] [class*="actionButton"]:hover {
+    background: var(--dg-glass-hover) !important;
+    transform: translateY(-1px);
+}
+
+[class*="peopleListItem"] [class*="actionAccept"]:hover {
+    background: var(--dg-blue) !important;
+    box-shadow: 0 0 8px oklch(57.74% 0.2091 273.85deg / 65%), 0 0 18px oklch(57.74% 0.2091 273.85deg / 40%) !important;
+}
+
+[class*="peopleListItem"] [class*="actionDeny"]:hover {
+    background: var(--dg-red) !important;
+    box-shadow: 0 0 8px oklch(63.18% 0.2075 24.57deg / 65%), 0 0 18px oklch(63.18% 0.2075 24.57deg / 40%) !important;
+}
+
+/* Give Clear all an intentional destructive treatment. */
+[class*="peopleColumn"] [aria-label="Clear all"] {
+    align-items: center;
+    background: color-mix(in oklab, var(--dg-red) 82%, transparent) !important;
+    border: 1px solid oklch(63.18% 0.2075 24.57deg / 65%) !important;
+    border-radius: 999px;
+    box-shadow: var(--dg-red-glow) !important;
+    color: var(--dg-text) !important;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    min-height: 34px;
+    padding-inline: 16px;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+[class*="peopleColumn"] [aria-label="Clear all"]:hover {
+    background: var(--dg-red) !important;
+    box-shadow: 0 0 8px oklch(63.18% 0.2075 24.57deg / 68%), 0 0 18px oklch(63.18% 0.2075 24.57deg / 42%) !important;
+}
+
+/* Prevent message request labels from being squeezed outside their pills. */
+[class*="messageRequest"] button,
+[class*="messageRequest"] [role="button"][class*="button"] {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+    min-width: max-content !important;
+    overflow: visible !important;
+    padding-inline: 16px !important;
+    text-align: center !important;
+}
+
+[class*="messageRequest"] [class*="contents"] {
+    align-items: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+}
+
+[class*="messageRequest"] [class*="lookFilled"]:not([class*="colorRed"]) {
+    background: var(--dg-blue) !important;
+    box-shadow: var(--dg-blue-glow) !important;
+    color: var(--dg-text) !important;
+}
+
+[class*="messageRequest"] [class*="colorRed"] {
+    background: var(--dg-red) !important;
+    box-shadow: var(--dg-red-glow) !important;
+    color: var(--dg-text) !important;
+}
+
+/* Voice panel: one quiet glass card, flat buttons, color only for state. */
+[class*="panels_"] [class*="container_9U6LUN"] {
+    backdrop-filter: blur(16px) saturate(140%);
+    background: var(--dg-glass) !important;
+    border: 1px solid var(--dg-border) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 oklch(97.73% 0.0053 286.3deg / 7%) !important;
+    margin: 6px 8px !important;
+    padding: 10px 10px 8px !important;
+}
+
+[class*="panels_"] [class*="actionButtons_9U6LUN"] {
+    gap: 6px !important;
+    margin-top: 8px !important;
+}
+
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="button_9U6LUN"] {
+    background: var(--dg-tint) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    color: var(--dg-text) !important;
+    flex: 1 1 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    transition: background-color 160ms var(--dg-ease), transform 160ms var(--dg-ease) !important;
+}
+
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="button_9U6LUN"]:hover {
+    background: var(--dg-tint-hover) !important;
+}
+
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="button_9U6LUN"]:active {
+    transform: scale(0.96);
+}
+
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="buttonActive_9U6LUN"],
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="greyButtonActive_9U6LUN"] {
+    background: color-mix(in oklab, var(--dg-blue) 85%, transparent) !important;
+}
+
+/* Inner wrappers must not paint their own pills. */
+[class*="panels_"] [class*="actionButtons_9U6LUN"] [class*="button_9U6LUN"] :is([class*="buttonContents_9U6LUN"], [class*="contents"]) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="panels_"] [class*="container_9U6LUN"] [aria-label="Disconnect"] {
+    background: color-mix(in oklab, var(--dg-red) 85%, transparent) !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: var(--dg-text) !important;
+    transition: background-color 160ms var(--dg-ease), box-shadow 160ms var(--dg-ease) !important;
+}
+
+[class*="panels_"] [class*="container_9U6LUN"] [aria-label="Disconnect"]:hover {
+    background: var(--dg-red) !important;
+    box-shadow: var(--dg-red-glow) !important;
+}
+
+/* In-call control bar: each group is a glass tray, every button is the same 44px circle. */
+[class*="buttonSection_6Ln5ei"] {
+    backdrop-filter: blur(18px) saturate(140%);
+    background: var(--dg-glass) !important;
+    border: 1px solid var(--dg-border) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 1px 0 oklch(97.73% 0.0053 286.3deg / 7%), 0 10px 28px oklch(0% 0 0deg / 35%) !important;
+    gap: 6px;
+    padding: 6px !important;
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"] {
+    --button-background: var(--dg-tint);
+    --button-text-color: var(--dg-text);
+
+    background: var(--button-background) !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: var(--dg-text) !important;
+    height: 44px !important;
+    min-width: 44px;
+    padding: 0 12px !important;
+    transition: background-color 160ms var(--dg-ease), transform 160ms var(--dg-ease) !important;
+}
+
+[class*="colorable_K9Xq13"]::after {
+    border-radius: inherit !important;
+}
+
+[class*="colorable_K9Xq13"] [class*="centerIcon_K9Xq13"] {
+    color: var(--button-text-color) !important;
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"]:hover {
+    --button-background: var(--dg-tint-hover);
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"]:active {
+    transform: scale(0.95);
+}
+
+/* On: camera, screen share and other toggles Discord marks as lit. */
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"]:is([class*="white_K9Xq13"], [class*="activeLight_K9Xq13"]) {
+    --button-background: color-mix(in oklab, var(--dg-blue) 88%, transparent);
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"]:is([class*="green_K9Xq13"], [class*="greenGlow_K9Xq13"]) {
+    --button-background: color-mix(in oklab, var(--dg-green) 88%, transparent);
+}
+
+/* Muted or deafened. */
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"]:is([class*="red_K9Xq13"], [class*="redGlow_K9Xq13"]) {
+    --button-background: color-mix(in oklab, var(--dg-red) 88%, transparent);
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"][class*="disconnect_K9Xq13"] {
+    --button-background: var(--dg-red);
+
+    min-width: 64px;
+    padding: 0 20px !important;
+}
+
+[class*="colorable_K9Xq13"][class*="centerButton_K9Xq13"][class*="disconnect_K9Xq13"]:hover {
+    --button-background: color-mix(in oklab, var(--dg-red) 88%, white);
+
+    box-shadow: var(--dg-red-glow) !important;
+}
+
+/* Button + caret read as one split pill that shares the button's state color. */
+[class*="attachedCaretButtonContainer_K9Xq13"] {
+    gap: 2px;
+}
+
+[class*="attachedCaretButtonContainer_K9Xq13"] [class*="attachedButton_K9Xq13"] {
+    border-radius: 999px 6px 6px 999px !important;
+}
+
+[class*="attachedCaretButtonContainer_K9Xq13"] [class*="contextMenuNub_K9Xq13"] {
+    background: var(--dg-tint) !important;
+    border: 0 !important;
+    border-radius: 6px 999px 999px 6px !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    color: var(--dg-text) !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 24px !important;
+}
+
+[class*="attachedCaretButtonContainer_K9Xq13"] [class*="contextMenuNub_K9Xq13"]:hover {
+    background: var(--dg-tint-hover) !important;
+}
+
+/* stylelint-disable selector-class-pattern -- exact Discord tokens keep :has() cheap */
+[class*="attachedCaretButtonContainer_K9Xq13"]:has(.attachedButton_K9Xq13:is(.red_K9Xq13, .redGlow_K9Xq13)) [class*="contextMenuNub_K9Xq13"] {
+    background: color-mix(in oklab, var(--dg-red) 70%, transparent) !important;
+}
+
+[class*="attachedCaretButtonContainer_K9Xq13"]:has(.attachedButton_K9Xq13:is(.white_K9Xq13, .activeLight_K9Xq13)) [class*="contextMenuNub_K9Xq13"] {
+    background: color-mix(in oklab, var(--dg-blue) 70%, transparent) !important;
+}
+/* stylelint-enable selector-class-pattern */
+
+[class*="contextMenuNub_K9Xq13"] [class*="contextMenuCaret_K9Xq13"] {
+    color: var(--dg-text) !important;
+}
+
+:is([class*="colorable_K9Xq13"], [class*="contextMenuNub_K9Xq13"], [class*="button_9U6LUN"]):focus-visible {
+    outline: 2px solid var(--dg-blue) !important;
+    outline-offset: 2px !important;
+}
+
+[class*="peopleColumn"] [aria-label="Clear all"]:focus-visible,
+[class*="peopleListItem"] [class*="actionButton"]:focus-visible,
+[class*="messageRequest"] button:focus-visible {
+    outline: 2px solid var(--dg-blue) !important;
+    outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="peopleColumn"] [aria-label="Clear all"],
+    [class*="peopleListItem"] [class*="actionButton"],
+    [class*="colorable"][class*="centerButton"],
+    [class*="button_9U6LUN"] {
+        transition: none !important;
+    }
+}

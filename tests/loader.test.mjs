@@ -37,13 +37,13 @@ function appFolder(root, version, fuses) {
 
 /* Starts the loader from app-1.0.1 and returns its folders and what it does when Discord quits. */
 function start(fuses = FUSES_OPEN, originalFs = fs) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "smokeglass-loader-"));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "discord-glass-loader-"));
     folders.push(root);
     const current = appFolder(root, "1.0.1", FUSES_OPEN), next = appFolder(root, "1.0.2", fuses);
     const discord = path.join(current, "_app.asar"), loader = path.join(current, "app.asar"), home = path.join(root, "home");
     fs.rmSync(loader);
     fs.cpSync(LOADER, loader, { recursive: true });
-    fs.writeFileSync(path.join(loader, "config.json"), JSON.stringify({ owner: "smokeglass", home, target: "discord-stable" }));
+    fs.writeFileSync(path.join(loader, "config.json"), JSON.stringify({ owner: "discord-glass", home, target: "discord-stable" }));
     fs.mkdirSync(discord);
     fs.writeFileSync(path.join(discord, "package.json"), '{"main":"start.js"}');
     fs.writeFileSync(path.join(discord, "start.js"), "globalThis.discordStarted = true;");
@@ -102,14 +102,14 @@ test("a swap that cannot be undone either leaves the mark the installer looks fo
         renameSync(from, to) { if (path.basename(to) === "app.asar") throw new Error("locked"); fs.renameSync(from, to); },
     });
     quit();
-    assert.deepEqual(fs.readdirSync(next).sort(), ["_app.asar", "app.asar.smokeglass-new"]);
+    assert.deepEqual(fs.readdirSync(next).sort(), ["_app.asar", "app.asar.discord-glass-new"]);
 });
 
 test("a failed swap puts Discord's own file back", () => {
     const { next, quit } = start(FUSES_OPEN, {
         ...fs,
         mkdirSync(folder, options) { if (path.basename(folder) === "app.asar") throw new Error("locked"); return fs.mkdirSync(folder, options); },
-        renameSync(from, to) { if (from.endsWith(".smokeglass-new")) throw new Error("locked"); fs.renameSync(from, to); },
+        renameSync(from, to) { if (from.endsWith(".discord-glass-new")) throw new Error("locked"); fs.renameSync(from, to); },
     });
     quit();
     untouched(next);

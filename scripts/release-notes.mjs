@@ -13,6 +13,6 @@ console.log(`${section.slice(version.length).trim()}
 
 ### Install
 
-Download **Smokeglass.exe** and open it. Windows warns about it because it is not signed: press **More info**, then **Run anyway**. [More about that, and how to check the file](https://github.com/${repo}#install).
+Download **DiscordGlass.exe** and open it. Windows warns about it because it is not signed: press **More info**, then **Run anyway**. [More about that, and how to check the file](https://github.com/${repo}#install).
 
-Changing the Discord app is against Discord's Terms of Service. Use it at your own risk.`);
+Discord Glass is a fan project, not made or approved by Discord. Changing the Discord app is against Discord's Terms of Service. Use it at your own risk.`);

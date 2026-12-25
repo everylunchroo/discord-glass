@@ -4,7 +4,7 @@ Thank you for helping. Small, focused changes are easiest to accept. For anythin
 
 ## Report a problem
 
-Use the [issue forms](https://github.com/everylunchroo/smokeglass/issues/new/choose). Include the output of `Smokeglass.exe list` and a picture if it is about looks. Hide names, messages and account details in pictures. Never post your Discord token or your settings files.
+Use the [issue forms](https://github.com/everylunchroo/discord-glass/issues/new/choose). Include the output of `DiscordGlass.exe list` and a picture if it is about looks. Hide names, messages and account details in pictures. Never post your Discord token or your settings files.
 
 ## Set up
 
@@ -12,12 +12,12 @@ You need Windows, [Node.js](https://nodejs.org) 20 or newer and the [.NET SDK](h
 
 ```powershell
 node scripts/build-theme.mjs
-node --test tests/loader.test.mjs
-dotnet test tests/Smokeglass.Tests
-dotnet build src/Smokeglass -c Release
+node --test tests/loader.test.mjs tests/former-name.test.mjs
+dotnet test tests/DiscordGlass.Tests
+dotnet build src/DiscordGlass -c Release
 ```
 
-The program ends up in `src/Smokeglass/bin/Release/net462/Smokeglass.exe`.
+The program ends up in `src/DiscordGlass/bin/Release/net462/DiscordGlass.exe`.
 
 | Folder | What is in it |
 | --- | --- |
@@ -32,7 +32,7 @@ The program ends up in `src/Smokeglass/bin/Release/net462/Smokeglass.exe`.
 Every command accepts `--root <folder>`. The program then looks for Discord in `<folder>\Local`, `<folder>\Roaming` and `<folder>\ProgramData` only. Copy a Discord folder there and test on the copy. Add `--no-task` so no Windows task is made.
 
 ```powershell
-.\Smokeglass.exe install --root C:\test-pc --no-task
+.\DiscordGlass.exe install --root C:\test-pc --no-task
 ```
 
 ## Theme changes
@@ -53,5 +53,7 @@ By sending a change you agree that it is published under the [MIT licence](LICEN
 ## Release (maintainers)
 
 1. Set the version in `project.json`, add a section to `CHANGELOG.md`, run `node scripts/build-theme.mjs`, commit.
-2. Push a tag: `git tag v1.4.1`, then `git push origin v1.4.1`.
+2. Push a tag: `git tag v1.5.0`, then `git push origin v1.5.0`.
 3. The release workflow tests, builds and publishes everything. Installed copies pick the theme up within six hours.
+
+The project was called Smokeglass until 1.4.1. Those installs only accept `manifest.json` and `Smokeglass.theme.css`, so `scripts/build-theme.mjs` makes them for every release. Do not remove them, and never make another repository called `smokeglass`: it would break the old addresses.

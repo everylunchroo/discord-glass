@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.4.1",
+  "version": "1.5.0",
   "theme": {
     "file": "Smokeglass.theme.css",
-    "sha256": "469bb905371d237ad216a9c56609e487a534f624c8ff94a02d3a212e98485f14"
+    "sha256": "b9444b9892ff3c32973f49482ee15ddf962cdbb1ea719400ae4d59ba4168fa52"
   },
   "base": {
     "name": "Translucence",

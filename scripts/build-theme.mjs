@@ -13,29 +13,33 @@ const sha256 = text => createHash('sha256').update(text).digest('hex');
 const sources = readdirSync(join(root, 'theme')).filter(f => f.endsWith('.css')).sort();
 const own = sources.map(f => read(join(root, 'theme', f))).join('\n\n') + '\n';
 
-const header = `/**
- * @name ${project.name}
+const themeText = ({ name, themeFile }) => `/**
+ * @name ${name}
  * @author ${project.author}
  * @version ${project.version}
  * @description ${project.description}
  * @source https://github.com/${project.repo}
  * @website https://github.com/${project.repo}
- * @updateUrl https://raw.githubusercontent.com/${project.repo}/main/dist/${project.themeFile}
+ * @updateUrl https://raw.githubusercontent.com/${project.repo}/main/dist/${themeFile}
  */
 
 /* Base theme: ${base.name} by ${base.author}, https://github.com/${base.repo}. Loaded from its author's repository, not copied here. */
-`;
-const cdn = `https://cdn.jsdelivr.net/gh/${base.repo}@${base.commit}/${base.path}`;
-const standalone = `${header}@import url("${cdn}");\n\n${own}`;
+@import url("https://cdn.jsdelivr.net/gh/${base.repo}@${base.commit}/${base.path}");
 
-const manifest = JSON.stringify({
+${own}`;
+
+const manifestText = ({ themeFile }, text) => JSON.stringify({
     schema: 1,
     version: project.version,
-    theme: { file: project.themeFile, sha256: sha256(standalone) },
+    theme: { file: themeFile, sha256: sha256(text) },
     base: { name: base.name, author: base.author, url: `https://raw.githubusercontent.com/${base.repo}/${base.commit}/${base.path}`, sha256: base.sha256 },
 }, null, 2) + '\n';
 
-const outputs = { [project.themeFile]: standalone, 'manifest.json': manifest };
+// Installs from before the new name look for these two files, and BetterDiscord knows a theme by its @name.
+const outputs = Object.fromEntries([project, project.formerly].flatMap(names => {
+    const text = themeText(names);
+    return [[names.themeFile, text], [names.manifest, manifestText(names, text)]];
+}));
 const dist = join(root, 'dist');
 mkdirSync(dist, { recursive: true });
 let stale = false;

@@ -2,6 +2,21 @@
 
 The theme and the program share one version number.
 
+## 1.5.0
+
+Smokeglass is now called **Discord Glass**. It is still an unofficial fan project, not made or approved by Discord.
+
+### Program
+
+- New file name: `DiscordGlass.exe`. The Windows task, the Start menu entry and the program's folder have the new name too.
+- Takes over from Smokeglass. Tick your Discord and press **Repair theme**: the old theme goes, the new one comes, and your automatic update choice stays.
+- Smokeglass 1.4 still gets new theme versions. That is what `manifest.json` and `Smokeglass.theme.css` in the release are for.
+
+### Theme
+
+- New file name: `DiscordGlass.theme.css`. The looks have not changed.
+- The theme's own CSS variables start with `--dg-` now.
+
 ## 1.4.1
 
 ### Program

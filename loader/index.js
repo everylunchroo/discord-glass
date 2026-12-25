@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Smokeglass theme loader. Discord's main process runs this file first; it then starts the untouched
+ * Discord Glass theme loader. Discord's main process runs this file first; it then starts the untouched
  * Discord from _app.asar. Nothing here may stop Discord from starting, so every hook is guarded.
  * Kept to old syntax on purpose: older Discord versions ship an older Electron.
  */
@@ -40,9 +40,9 @@ function isDiscordPage(url) {
     } catch (_) { return false; }
 }
 
-/* A <style> at the end of the page, so the theme wins the same ties it wins in Vencord and BetterDiscord. */
+/* A <style> at the end of the page, so the theme wins the same ties it wins in client mods. */
 function injectScript(css) {
-    return "(function(){var id='smokeglass',s=document.getElementById(id);" +
+    return "(function(){var id='discord-glass',s=document.getElementById(id);" +
         "if(!s){s=document.createElement('style');s.id=id;document.documentElement.appendChild(s);}" +
         "s.textContent=" + JSON.stringify(css) + ";})()";
 }
@@ -138,7 +138,7 @@ function carryForward() {
     if (!allowsLoader(path.join(root, newest, path.basename(process.execPath)))) { log(newest + ": unknown Discord build, left alone"); return; }
 
     /* Finished under another name first. If only the first rename happens, the installer knows this name and undoes it. */
-    const incoming = asar + ".smokeglass-new";
+    const incoming = asar + ".discord-glass-new";
     clear(incoming);
     try {
         fs.mkdirSync(incoming);

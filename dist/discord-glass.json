@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "1.5.0",
+  "theme": {
+    "file": "DiscordGlass.theme.css",
+    "sha256": "2586bf9ee43a26b7e9172db27970268762e5591af02276dd25e549d6c9c6111c"
+  },
+  "base": {
+    "name": "Translucence",
+    "author": "CapnKitten",
+    "url": "https://raw.githubusercontent.com/CapnKitten/BetterDiscord/b90bb979f4fd7f18404b57a7144513a526d984d6/Themes/Translucence/css/source.css",
+    "sha256": "c8a6197c5b39d01909a145d43f0cb0411a4efb1ac005e60687fe81845ddfe1b4"
+  }
+}
