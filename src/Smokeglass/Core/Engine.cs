@@ -147,14 +147,16 @@ namespace Smokeglass.Core
         /// <summary>Another channel of the same mod, with the same theme folder.</summary>
         private TargetRecord? Neighbour(string folder, string id) => State.Targets.FirstOrDefault(r => r.Id != id && SamePath(r.Folder, folder));
 
-        /// <summary>Installs a newer release into every Discord that has the theme. Returns the new version, or null.</summary>
-        public string? Update()
+        /// <summary>Installs a newer release into every Discord that has the theme. Returns the new version, or null.
+        /// The scheduled run leaves out a version the user went back from; asking by hand brings it back.</summary>
+        public string? Update(bool scheduled = false)
         {
             Manifest latest = _theme.Latest();
             return Locked(() =>
             {
                 if (State.Targets.Count == 0) return null; // removed while this was downloading
                 State.LastCheck = DateTime.UtcNow.ToString("o");
+                if (!scheduled) State.SkippedVersion = "";
                 bool newer = Newer(latest.Version, State.ThemeVersion) && (State.SkippedVersion == "" || Newer(latest.Version, State.SkippedVersion));
                 if (newer) Take(latest);
                 SaveState();
@@ -207,7 +209,7 @@ namespace Smokeglass.Core
         public void Background()
         {
             if (State.Targets.Count == 0) { _task?.Remove(); return; }
-            if (State.AutoUpdate) TryOnline(() => Update());
+            if (State.AutoUpdate) TryOnline(() => Update(scheduled: true));
             Locked(() =>
             {
                 var broken = Scan().Where(t => t.Kind == TargetKind.Stock && t.Status == TargetStatus.NeedsRepair && Record(t) != null && Programs.RunningFrom(t.ProcessFolders).Count == 0).ToList();

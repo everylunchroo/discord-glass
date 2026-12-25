@@ -2,6 +2,12 @@
 
 The theme and the program share one version number.
 
+## 1.4.1
+
+### Program
+
+- After **Go back**, checking for a new version by hand gets the newer theme again. Before, it said everything was up to date.
+
 ## 1.4.0
 
 First public release.

@@ -81,7 +81,7 @@ If a Discord version does not look as expected, or blocks changes, the program s
 
 Open **Smokeglass** from the Start menu.
 
-- **Update:** automatic. A Windows task looks for a new version every six hours. **Update by itself** switches this off, and **Go back** returns to the version before. Downloads use HTTPS and are checked against a checksum before use.
+- **Update:** automatic. A Windows task looks for a new version every six hours. **Update by itself** switches this off, and **Go back** returns to the version before, until a newer one comes out or you press **Check for a new version**. Downloads use HTTPS and are checked against a checksum before use.
 - **Repair:** tick a Discord marked "Needs repair" and press **Repair theme**.
 - **Remove:** tick a Discord and press **Remove theme**. When the last one is removed, the task, the Start menu entry and the program's own folder go too.
 

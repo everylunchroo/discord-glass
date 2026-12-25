@@ -28,7 +28,10 @@ namespace Smokeglass.Tests
 
             Assert.Equal("9.0.0", engine.GoBack());
             Assert.Contains("9.0.0", File.ReadAllText(pc.Places.ActiveCss));
-            Assert.Null(pc.Engine().Update()); // the version the user left does not come back by itself
+            pc.Engine().Background();
+            Assert.Equal("9.0.0", pc.Engine().State.ThemeVersion); // the version the user left does not come back by itself
+            Assert.Equal("9.1.0", pc.Engine().Update()); // but it does when they ask for it
+            Assert.Equal("9.0.0", pc.Engine().GoBack());
             pc.Publish("9.2.0");
             Assert.Equal("9.2.0", pc.Engine().Update());
         }
