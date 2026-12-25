@@ -98,7 +98,7 @@ There is also a command line. `DiscordGlass.exe --help` lists everything.
 
 ### Coming from Smokeglass
 
-Versions 1.4.0 and 1.4.1 were called Smokeglass. Open `DiscordGlass.exe`, tick your Discord and press **Repair theme**. It removes the old theme first, so you never have two, and it keeps your automatic update choice. The old program goes away with the last Discord you move over. If you do not switch, Smokeglass keeps getting new theme versions.
+Versions 1.4.0 and 1.4.1 were called Smokeglass. Open `DiscordGlass.exe`, tick your Discord and press **Repair theme**. It removes the old theme first, so you never have two, and it keeps your automatic update choice. The old program goes away with the last Discord you move over. If you do not switch, Smokeglass keeps getting new theme versions. If you added the old theme file or link to a client mod by hand, remove that one yourself.
 
 ## What the theme hides
 
