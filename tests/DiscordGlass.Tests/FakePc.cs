@@ -8,10 +8,8 @@ using DiscordGlass.Core;
 namespace DiscordGlass.Tests
 {
     /// <summary>A throwaway PC: made-up Discord installs below a temp folder, and a pretend release server.</summary>
-    internal sealed class FakePc : IDisposable, IDownloader
+    internal sealed partial class FakePc : IDisposable, IDownloader
     {
-        public const string Sentinel = "dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX";
-        public const string FusesOpen = "001000011", FusesIntegrity = "001010011", FusesOnlyAsar = "001001011";
         public readonly string Root = Path.Combine(Path.GetTempPath(), "discord-glass-" + Guid.NewGuid().ToString("N"));
         public readonly Places Places;
         public readonly Dictionary<string, byte[]> Web = new Dictionary<string, byte[]>();
@@ -44,26 +42,6 @@ namespace DiscordGlass.Tests
             return css;
         }
 
-        public string Discord(string folder = "Discord", string version = "1.0.9100", string? fuses = FusesOpen, string electron = "44.9.3", bool cutShort = false)
-        {
-            string root = Path.Combine(Places.LocalAppData, folder), app = Path.Combine(root, "app-" + version), resources = Path.Combine(app, "resources");
-            Directory.CreateDirectory(resources);
-            File.WriteAllBytes(Path.Combine(app, folder + ".exe"), Exe(fuses, electron));
-            byte[] asar = Asar("{\"name\":\"discord\",\"main\":\"bundle.js\"}", "// discord " + version);
-            File.WriteAllBytes(Path.Combine(resources, "app.asar"), cutShort ? asar.Take(asar.Length - 5).ToArray() : asar);
-            string channel = folder == "Discord" ? "stable" : folder.Substring(7).ToLowerInvariant();
-            File.WriteAllText(Path.Combine(resources, "build_info.json"), "{\"releaseChannel\":\"" + channel + "\",\"version\":\"" + version + "\"}");
-            return resources;
-        }
-
-        /// <summary>Turns a stock install into one that a client mod has patched, the way each mod's own installer does.</summary>
-        public static void AddMod(string resources, string shim)
-        {
-            File.Move(Path.Combine(resources, "app.asar"), Path.Combine(resources, "_app.asar"));
-            Directory.CreateDirectory(Path.Combine(resources, "app.asar"));
-            File.WriteAllText(Path.Combine(resources, "app.asar", "index.js"), shim);
-        }
-
         public string Write(string relative, string text)
         {
             string file = Path.Combine(Root, relative);
@@ -74,15 +52,7 @@ namespace DiscordGlass.Tests
 
         /// <summary>Every file below the fake PC with its hash, leaving out this program's own folder.</summary>
         public Dictionary<string, string> Snapshot() => Directory.GetFiles(Root, "*", SearchOption.AllDirectories)
-            .Where(f => !f.StartsWith(Places.Home + "\\")).ToDictionary(f => f.Substring(Root.Length), f => Files.Sha256(File.ReadAllBytes(f)));
-
-        private static byte[] Exe(string? fuses, string electron)
-        {
-            var bytes = new List<byte>(Encoding.ASCII.GetBytes("MZ" + new string('d', 5000) + "Electron/" + electron + new string('.', 300)));
-            if (fuses != null) bytes.AddRange(Encoding.ASCII.GetBytes(Sentinel).Concat(new byte[] { 1, (byte)fuses.Length }).Concat(Encoding.ASCII.GetBytes(fuses)));
-            bytes.AddRange(new byte[200]);
-            return bytes.ToArray();
-        }
+            .Where(f => !f.StartsWith(Places.Home + Path.DirectorySeparatorChar)).ToDictionary(f => f.Substring(Root.Length), f => Files.Sha256(File.ReadAllBytes(f)));
 
         private static byte[] Asar(string package, string bundle)
         {

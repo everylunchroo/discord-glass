@@ -45,7 +45,9 @@ namespace DiscordGlass.Core
 
         private static HttpClient Create()
         {
+#if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+#endif
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = MaxBytes };
             client.DefaultRequestHeaders.UserAgent.ParseAdd("DiscordGlass");
             return client;

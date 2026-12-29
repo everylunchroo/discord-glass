@@ -16,7 +16,7 @@ body:
     id: list
     attributes:
       label: Your Discord apps
-      description: "Run `DiscordGlass.exe list` in the folder with the program and paste the result."
+      description: "Run `DiscordGlass.exe list` in the folder with the program and paste the result. On a Mac run `~/Applications/Discord\\ Glass.app/Contents/MacOS/DiscordGlass list` in Terminal."
       render: text
     validations:
       required: true
@@ -30,13 +30,13 @@ body:
   - type: dropdown
     id: windows
     attributes:
-      label: Windows
-      options: [Windows 11, Windows 10, Windows 11 on ARM]
+      label: System
+      options: [Windows 11, Windows 10, Windows 11 on ARM, Mac with Apple silicon, Mac with Intel]
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
       label: Log
-      description: "The last lines of the log in `%LOCALAPPDATA%\\DiscordGlass`. Replace your Windows user name if it appears."
+      description: "The last lines of the log in `%LOCALAPPDATA%\\DiscordGlass`, on a Mac `~/Library/Application Support/DiscordGlass`. Replace your user name if it appears."
       render: text

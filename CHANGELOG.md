@@ -2,6 +2,28 @@
 
 The theme and the program share one version number.
 
+## 1.6.0
+
+Discord Glass now runs on the Mac.
+
+### Program
+
+- New: a Mac version, for Apple silicon and Intel, macOS 12 or newer. It has the same window, theme, automatic updates, repair, **Go back** and remove as on Windows, for Discord, PTB, Canary, Development, Vencord, Equicord, BetterDiscord, Vesktop and Equibop.
+- On a Mac it does not change the Discord app itself. It adds one line to a file in Discord's own data folder, so Discord's signature stays whole and macOS does not call Discord damaged. **Remove theme** takes the line out again.
+- Mac menu bar and shortcuts: Command-I installs or repairs, Command-Delete removes, Command-U checks for a new version, Command-O chooses a folder. They follow your keyboard layout.
+- The Mac version was tested automatically and with Discord's real Mac files, but **not yet on a real Mac**. Please [report](https://github.com/everylunchroo/discord-glass/issues/new/choose) what you see.
+- When Discord is open and the program asks to close it, changing your choice now cancels the question. Before, the button could say Install and still remove the theme.
+- If only the automatic update could not be set up, the program says that the theme itself is on.
+- The background task repairs first and looks for a new version after that.
+
+### Theme
+
+- The looks have not changed. The Mac gets the same style sheet.
+
+### This release
+
+- The files of 1.6.0 were built on the maintainer's computer, not by GitHub Actions, so they have no build attestation. `SHA256SUMS.txt` is there as always.
+
 ## 1.5.0
 
 Smokeglass is now called **Discord Glass**. It is still an unofficial fan project, not made or approved by Discord.

@@ -1,0 +1,7 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DiscordGlass.UI.App" x:ClassModifier="internal" Name="Discord Glass" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceInclude Source="avares://DiscordGlass/UI/Styles.axaml" /></ResourceDictionary.MergedDictionaries></ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles><SimpleTheme /></Application.Styles>
+</Application>

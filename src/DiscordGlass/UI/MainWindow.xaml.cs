@@ -57,6 +57,7 @@ namespace DiscordGlass.UI
 
         private void ShowButtons()
         {
+            if (_confirmed != null) { EndQuestion(); return; } // the answer was for the old choice
             List<Target> chosen = Selected;
             Primary.Content = chosen.Count > 0 && chosen.All(t => t.Status != TargetStatus.NotInstalled) ? "Repair theme" : "Install theme";
             Primary.IsEnabled = chosen.Count > 0;
@@ -116,6 +117,7 @@ namespace DiscordGlass.UI
         /// <summary>Runs work off the window's thread, then shows one line about it and the new state.</summary>
         private async Task Work(Func<Report> work)
         {
+            if (_confirmed != null) EndQuestion();
             Busy.Visibility = Visibility.Visible;
             Message.Visibility = Visibility.Collapsed;
             Root.IsEnabled = false;

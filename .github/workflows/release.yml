@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       - name: Tag, version and changelog agree
         shell: bash
         run: |
@@ -31,8 +31,17 @@ jobs:
           node --test tests/loader.test.mjs tests/former-name.test.mjs
           if ($LASTEXITCODE) { exit 1 }
           dotnet test tests/DiscordGlass.Tests --nologo
+          if ($LASTEXITCODE) { exit 1 }
+          dotnet test tests/DiscordGlass.Mac.Tests --nologo
       - name: Build
         run: dotnet build src/DiscordGlass -c Release --nologo
+      - name: Build the Mac apps
+        shell: bash
+        run: |
+          curl -fsSL -o rcodesign.zip https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-pc-windows-msvc.zip
+          echo "54bb500e2da7a8de02fcae0f331d1cac6e6d7173b4281042ff9c528ba3159aaa  rcodesign.zip" | sha256sum -c
+          7z e rcodesign.zip -orcodesign rcodesign.exe -r
+          python scripts/package-mac.py rcodesign/rcodesign.exe out
       - name: Collect files
         shell: bash
         run: |

@@ -1,7 +1,8 @@
 "use strict";
 /*
- * Discord Glass theme loader. Discord's main process runs this file first; it then starts the untouched
- * Discord from _app.asar. Nothing here may stop Discord from starting, so every hook is guarded.
+ * Discord Glass theme loader. On Windows Discord's main process runs this file first; it then starts the untouched
+ * Discord from _app.asar. On a Mac one line in Discord's own core module calls start(), just before the main window
+ * is made. Nothing here may stop Discord from starting, so every hook is guarded.
  * Kept to old syntax on purpose: older Discord versions ship an older Electron.
  */
 const path = require("path");
@@ -9,7 +10,8 @@ const fs = require("original-fs");
 const electron = require("electron");
 const app = electron.app;
 
-const config = readJson(path.join(__dirname, "config.json")) || {};
+const isMac = process.platform === "darwin";
+const config = (isMac ? { home: path.dirname(__dirname) } : readJson(path.join(__dirname, "config.json"))) || {};
 const home = config.home || "";
 const themeDir = path.join(home, "theme");
 const cssFile = path.join(themeDir, "active.css");
@@ -18,6 +20,8 @@ const FUSE_SENTINEL = Buffer.from("dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX");
 const FUSE_ASAR_INTEGRITY = 4;
 const FUSE_ONLY_ASAR = 5;
 const FUSE_ON = 0x31;
+const MAC_MARK = "/*discord-glass*/";
+const MAC_STOCK_CORE = "module.exports = require('./core.asar');";
 
 function readJson(file) {
     try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch (_) { return null; }
@@ -56,17 +60,18 @@ function applyTo(contents) {
 function markHealthy() {
     const dir = path.join(home, "health");
     fs.mkdirSync(dir, { recursive: true });
-    const record = { discord: path.basename(path.dirname(process.execPath)), at: new Date().toISOString() };
+    const record = { discord: isMac ? "app-" + app.getVersion() : path.basename(path.dirname(process.execPath)), at: new Date().toISOString() };
     fs.writeFileSync(path.join(dir, (config.target || "discord") + ".json"), JSON.stringify(record));
 }
 
 /* A theme update shows up in open windows without a restart. */
 function watchTheme() {
     let timer = null;
-    fs.watch(themeDir, function () {
+    const watcher = fs.watch(themeDir, function () {
         clearTimeout(timer);
         timer = setTimeout(guarded("reload", function () { electron.webContents.getAllWebContents().forEach(applyTo); }), 500);
     });
+    watcher.on("error", function () { /* the theme was removed while Discord is open */ });
 }
 
 function versionParts(name) { return name.slice(4).split(".").map(Number); }
@@ -173,17 +178,59 @@ function clear(folder) {
     try { fs.rmdirSync(folder); } catch (_) { /* not there */ }
 }
 
-guarded("hooks", function () {
+/*
+ * Mac: app-x.y.z/modules/discord_desktop_core-N/discord_desktop_core/index.js, or x.y.z/modules/discord_desktop_core/index.js
+ * in older versions. Both the version and N change when Discord updates itself, so every untouched one gets our line.
+ */
+function coreFiles(root) {
+    const found = [];
+    list(root).filter(function (n) { return /^(app-)?\d+(\.\d+)+$/.test(n); }).forEach(function (version) {
+        const modules = path.join(root, version, "modules");
+        list(modules).filter(function (n) { return n.startsWith("discord_desktop_core"); }).forEach(function (n) {
+            [path.join(modules, n, "index.js"), path.join(modules, n, "discord_desktop_core", "index.js")].forEach(function (f) { if (fs.existsSync(f)) found.push(f); });
+        });
+    });
+    return found;
+}
+
+function list(folder) {
+    try { return fs.readdirSync(folder); } catch (_) { return []; }
+}
+
+function carryForwardMac(coreFolder) {
+    const own = fs.readFileSync(path.join(coreFolder, "index.js"), "utf8"), line = own.slice(0, own.indexOf("\n") + 1);
+    if (!line.startsWith(MAC_MARK)) return; /* removed while Discord was open */
+    const at = coreFolder.split(path.sep).lastIndexOf("modules");
+    coreFiles(coreFolder.split(path.sep).slice(0, at - 1).join(path.sep)).forEach(function (file) {
+        const text = fs.readFileSync(file, "utf8");
+        if (text.trim() !== MAC_STOCK_CORE || !fs.existsSync(path.join(path.dirname(file), "core.asar"))) return;
+        const incoming = file + ".discord-glass-new-" + process.pid; /* the update task may be writing its own */
+        writeToDisk(incoming, Buffer.from(line + text));
+        fs.renameSync(incoming, file);
+        log("carried forward to " + file);
+    });
+}
+
+function hook(carry) {
     if (!fs.existsSync(cssFile)) return log("no theme file, Discord starts without it");
     app.on("web-contents-created", function (_event, contents) {
         contents.on("dom-ready", guarded("inject", function () { applyTo(contents); }));
     });
-    app.on("before-quit", guarded("carry forward", carryForward));
+    app.on("before-quit", guarded("carry forward", carry));
     guarded("watch", watchTheme)();
-})();
+}
 
-const discord = path.join(__dirname, "..", "_app.asar");
-const entry = path.join(discord, require(path.join(discord, "package.json")).main);
-app.setAppPath(discord);
-require.main.filename = entry;
-require(entry);
+if (isMac) {
+    exports.start = guarded("hooks", function (target, coreFolder) {
+        config.target = target;
+        hook(function () { carryForwardMac(coreFolder); });
+    });
+} else {
+    guarded("hooks", hook)(carryForward);
+
+    const discord = path.join(__dirname, "..", "_app.asar");
+    const entry = path.join(discord, require(path.join(discord, "package.json")).main);
+    app.setAppPath(discord);
+    require.main.filename = entry;
+    require(entry);
+}
