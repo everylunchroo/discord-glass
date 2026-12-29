@@ -47,6 +47,11 @@ namespace DiscordGlass
 
     internal static class CommandLine
     {
+#if NETFRAMEWORK
+        private const string ProgramFile = "DiscordGlass.exe";
+#else
+        private const string ProgramFile = "DiscordGlass";
+#endif
         private const string Help = @"Discord Glass
 
   DiscordGlass.exe                       open the window
@@ -62,11 +67,13 @@ namespace DiscordGlass
   --target <id>    only this Discord or mod (repeatable, ids come from list)
   --folder <path>  also look in this Discord folder
   --close          close Discord first if it is running
-  --no-task        do not create the Windows update task";
+  --no-task        do not create the update task";
 
         public static int Run(Options options)
         {
+#if NETFRAMEWORK
             AttachConsole(-1);
+#endif
             try
             {
                 var engine = new Engine(new Places(options.Root), useTask: !options.NoTask, extraFolders: options.Folders);
@@ -83,7 +90,7 @@ namespace DiscordGlass
         {
             switch (o.Command)
             {
-                case "help": Console.WriteLine(Help); return 0;
+                case "help": Console.WriteLine(Help.Replace("DiscordGlass.exe", ProgramFile)); return 0;
                 case "list": return List(engine, o.Json);
                 case "install": return Report(engine.Install(Pick(engine, o, t => t.Kind != TargetKind.Unsupported), o.Close));
                 case "repair": return Report(engine.Install(Pick(engine, o, t => t.Status == TargetStatus.NeedsRepair), o.Close), "Nothing needs repair.");
@@ -141,6 +148,8 @@ namespace DiscordGlass
             return results.All(r => r.Ok) ? 0 : 1;
         }
 
+#if NETFRAMEWORK
         [DllImport("kernel32.dll")] private static extern bool AttachConsole(int processId);
+#endif
     }
 }

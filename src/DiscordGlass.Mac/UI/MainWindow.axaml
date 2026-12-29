@@ -1,0 +1,55 @@
+<Window x:Class="DiscordGlass.UI.MainWindow" x:ClassModifier="internal"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Discord Glass" Width="920" Height="620" MinWidth="820" MinHeight="520" WindowStartupLocation="CenterScreen"
+        Background="#050509" Foreground="#F4F5FF" FontSize="13" UseLayoutRounding="True"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="40">
+  <Panel>
+    <Panel.Background><RadialGradientBrush Center="0%,0%" GradientOrigin="0%,0%" RadiusX="75%" RadiusY="105%"><GradientStop Color="#2E3796" Offset="0" /><GradientStop Color="#101330" Offset=".45" /><GradientStop Color="#050509" Offset="1" /></RadialGradientBrush></Panel.Background>
+    <Grid x:Name="Root" ColumnDefinitions="286,*">
+      <DockPanel Margin="30,48,26,24">
+        <StackPanel DockPanel.Dock="Bottom">
+          <TextBlock Text="Fan project. Not made or approved by Discord." Foreground="{StaticResource InkFaint}" FontSize="12.5" Margin="0,0,0,10" TextWrapping="Wrap" />
+          <Button x:Name="HelpLink" Theme="{StaticResource LinkButton}" Content="Help and source code" Click="OnHelp" />
+        </StackPanel>
+        <StackPanel>
+          <Image Source="avares://DiscordGlass/icon.png" Width="60" Height="60" HorizontalAlignment="Left" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <TextBlock Text="Discord Glass" FontSize="35" FontWeight="Bold" Margin="-2,14,0,0" />
+          <TextBlock Text="Black glass, blurple glow." Foreground="{StaticResource InkSoft}" FontSize="14.5" Margin="0,2,0,0" />
+
+          <TextBlock x:Name="VersionText" FontSize="13" FontWeight="SemiBold" Margin="0,40,0,0" />
+          <TextBlock x:Name="CheckedText" Foreground="{StaticResource InkFaint}" FontSize="12.5" Margin="0,3,0,12" TextWrapping="Wrap" />
+          <CheckBox x:Name="AutoUpdate" Theme="{StaticResource Switch}" Content="Update by itself" Click="OnAutoUpdate" />
+          <Button x:Name="CheckNow" Theme="{StaticResource LinkButton}" Content="Check for a new version" Margin="0,12,0,0" Click="OnCheckNow" />
+          <Button x:Name="GoBack" Theme="{StaticResource LinkButton}" Margin="0,2,0,0" Click="OnGoBack" />
+        </StackPanel>
+      </DockPanel>
+
+      <Border Grid.Column="1" Background="#B8050509" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <StackPanel Margin="28,40,28,14">
+            <TextBlock Text="Choose where the theme goes" FontSize="21" FontWeight="SemiBold" />
+            <TextBlock Text="Your messages, account and other settings are not touched." Foreground="{StaticResource InkSoft}" Margin="0,4,0,0" />
+          </StackPanel>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="28,2,20,8" Focusable="False">
+            <StackPanel>
+              <StackPanel x:Name="Cards" />
+              <Button x:Name="AddFolder" Theme="{StaticResource LinkButton}" Content="Discord not listed? Choose its data folder" Margin="2,10,0,8" Click="OnAddFolder" />
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,16,28,20">
+            <StackPanel>
+              <TextBlock x:Name="Message" TextWrapping="Wrap" Margin="0,0,0,12" IsVisible="False" AutomationProperties.LiveSetting="Polite" />
+              <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="3" MinHeight="3" Foreground="{StaticResource Blurple}" Background="#22FFFFFF" BorderThickness="0" Margin="0,0,0,12" IsVisible="False" />
+              <DockPanel LastChildFill="False">
+                <Button x:Name="Primary" DockPanel.Dock="Right" Theme="{StaticResource PrimaryButton}" Click="OnPrimary" IsDefault="True" />
+                <Button x:Name="Cancel" DockPanel.Dock="Right" Theme="{StaticResource ButtonBase}" Content="Cancel" Margin="0,0,14,0" Click="OnCancel" IsCancel="True" IsVisible="False" />
+                <Button x:Name="Remove" Theme="{StaticResource ButtonBase}" Content="Remove theme" Click="OnRemove" />
+              </DockPanel>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Height="34" VerticalAlignment="Top" Background="Transparent" PointerPressed="OnTitleBar" />
+  </Panel>
+</Window>

@@ -1,0 +1,101 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Ink" Color="#F4F5FF" />
+  <SolidColorBrush x:Key="InkSoft" Color="#B4B7CC" />
+  <SolidColorBrush x:Key="InkFaint" Color="#8A8DA3" />
+  <SolidColorBrush x:Key="Blurple" Color="#5865F2" />
+  <SolidColorBrush x:Key="BlurpleHover" Color="#6D78F7" />
+  <SolidColorBrush x:Key="Good" Color="#3DDC97" />
+  <SolidColorBrush x:Key="Warn" Color="#F0B232" />
+  <SolidColorBrush x:Key="Bad" Color="#F2555A" />
+  <SolidColorBrush x:Key="Glass" Color="#12FFFFFF" />
+  <SolidColorBrush x:Key="GlassHover" Color="#1EFFFFFF" />
+  <SolidColorBrush x:Key="Line" Color="#24FFFFFF" />
+
+  <FocusAdornerTemplate x:Key="FocusRing"><Rectangle Margin="-3" RadiusX="10" RadiusY="10" Stroke="#A9B1FF" StrokeThickness="2" /></FocusAdornerTemplate>
+
+  <ControlTheme x:Key="ButtonBase" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="Background" Value="{StaticResource Glass}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="16,9" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Body" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="{TemplateBinding Padding}" RenderTransformOrigin="50%,50%">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Body"><Setter Property="Background" Value="{StaticResource GlassHover}" /></Style>
+    <Style Selector="^:pressed /template/ Border#Body"><Setter Property="RenderTransform" Value="scale(.98)" /></Style>
+    <Style Selector="^:disabled /template/ Border#Body"><Setter Property="Opacity" Value=".4" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="26,11" />
+    <Setter Property="Background" Value="{StaticResource Blurple}" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Body" CornerRadius="10" Background="{TemplateBinding Background}" BoxShadow="0 0 22 0 #8C5865F2" Padding="{TemplateBinding Padding}" RenderTransformOrigin="50%,50%">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Body"><Setter Property="Background" Value="{StaticResource BlurpleHover}" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="LinkButton" TargetType="Button">
+    <Setter Property="Foreground" Value="#AAB2FF" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+    <Setter Property="Template">
+      <ControlTemplate><TextBlock x:Name="Text" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" TextWrapping="Wrap" Padding="0,3" Background="Transparent" /></ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ TextBlock#Text"><Setter Property="TextDecorations" Value="Underline" /></Style>
+    <Style Selector="^:disabled /template/ TextBlock#Text"><Setter Property="Opacity" Value=".45" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Switch" TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel x:Name="Body" Background="Transparent">
+          <Border x:Name="Track" DockPanel.Dock="Right" Width="38" Height="22" CornerRadius="11" Background="#33FFFFFF" VerticalAlignment="Center">
+            <Ellipse x:Name="Knob" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="3,0" />
+          </Border>
+          <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" Margin="0,0,10,0" />
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked /template/ Border#Track"><Setter Property="Background" Value="{StaticResource Blurple}" /></Style>
+    <Style Selector="^:checked /template/ Ellipse#Knob"><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <Style Selector="^:disabled /template/ DockPanel#Body"><Setter Property="Opacity" Value=".45" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="CardCheck" TargetType="CheckBox">
+    <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Box" Width="22" Height="22" CornerRadius="7" BorderThickness="1.5" BorderBrush="#66FFFFFF" Background="#14FFFFFF">
+          <Path x:Name="Tick" Data="M3.5,9 L7.2,12.5 L13.5,5" Stroke="White" StrokeThickness="2.2" StrokeLineCap="Round" StrokeJoin="Round" IsVisible="False" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Box"><Setter Property="BorderBrush" Value="#AAB2FF" /></Style>
+    <Style Selector="^:checked /template/ Border#Box"><Setter Property="Background" Value="{StaticResource Blurple}" /><Setter Property="BorderBrush" Value="{StaticResource Blurple}" /></Style>
+    <Style Selector="^:checked /template/ Path#Tick"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:disabled /template/ Border#Box"><Setter Property="Opacity" Value=".3" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

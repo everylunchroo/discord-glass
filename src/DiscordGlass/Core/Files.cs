@@ -10,9 +10,11 @@ namespace DiscordGlass.Core
     internal static class Files
     {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
+#if NETFRAMEWORK
         private const int ReplaceExisting = 1, WriteThrough = 8;
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] private static extern bool MoveFileEx(string from, string to, int flags);
+#endif
 
         /// <summary>Writes next to the target, waits for the disk and swaps, so a crash or power cut never leaves a half-written file.</summary>
         public static void WriteAtomic(string file, byte[] bytes)
@@ -27,7 +29,11 @@ namespace DiscordGlass.Core
                     stream.Flush(flushToDisk: true);
                 }
                 // One rename. File.Replace takes two steps and can lose the old file when the second one fails.
+#if NETFRAMEWORK
                 if (!MoveFileEx(temp, file, ReplaceExisting | WriteThrough)) throw new IOException(file + ": " + new Win32Exception().Message);
+#else
+                File.Move(temp, file, overwrite: true);
+#endif
             }
             finally { File.Delete(temp); }
         }

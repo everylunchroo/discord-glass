@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>DiscordGlass</AssemblyName>
+    <RootNamespace>DiscordGlass</RootNamespace>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../../project.json')), '"version": "([0-9.]+)"').Groups[1].Value)</Version>
+    <Product>Discord Glass</Product>
+    <Company>everylunchroo</Company>
+    <Copyright>MIT License</Copyright>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- One program file plus three native libraries: nothing in the bundle that codesign would not know. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <Compile Include="..\DiscordGlass\Core\*.cs" LinkBase="Shared" />
+    <Compile Include="..\DiscordGlass\CommandLine.cs" LinkBase="Shared" />
+    <EmbeddedResource Include="..\..\project.json" LogicalName="project.json" />
+    <EmbeddedResource Include="..\..\dist\discord-glass.json" LogicalName="discord-glass.json" />
+    <EmbeddedResource Include="..\..\dist\DiscordGlass.theme.css" LogicalName="theme.css" />
+    <EmbeddedResource Include="..\..\loader\index.js" LogicalName="loader/index.js" />
+    <AvaloniaResource Include="icon.png" />
+    <InternalsVisibleTo Include="DiscordGlass.Mac.Tests" />
+  </ItemGroup>
+</Project>

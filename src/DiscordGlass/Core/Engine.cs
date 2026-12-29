@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Reflection;
 using System.Threading;
 
 namespace DiscordGlass.Core
@@ -18,7 +16,7 @@ namespace DiscordGlass.Core
     }
 
     /// <summary>Everything the window and the command line can do.</summary>
-    internal sealed class Engine
+    internal sealed partial class Engine
     {
         private readonly Places _places;
         private readonly Scanner _scanner;
@@ -64,16 +62,7 @@ namespace DiscordGlass.Core
         {
             if (_former.Has(t)) { t.Status = TargetStatus.NeedsRepair; t.Note = Former.Note; return; }
             TargetRecord? record = Record(t);
-            if (t.Kind == TargetKind.Stock)
-            {
-                string app = Scanner.NewestApp(t.Folder)!;
-                bool ours = StockPatch.IsOurs(Path.Combine(app, "resources")), cutOff = StockPatch.IsCutOff(Path.Combine(app, "resources"));
-                if (!ours && !cutOff && record == null) return;
-                t.Status = ours && _theme.HasTheme && StockPatch.IsHealthy(app, _places.Home, t.Id) ? TargetStatus.Installed : TargetStatus.NeedsRepair;
-                if (cutOff) t.Note = "The last change was cut off, so Discord cannot start. Repair fixes it.";
-                else if (!ours) t.Note = "Discord updated itself. Repair puts the theme back.";
-                return;
-            }
+            if (t.Kind == TargetKind.Stock) { SetStockStatus(t, Scanner.NewestApp(t.Folder)!, record != null); return; }
             string file = ModTheme.ThemeFile(t);
             int others = ModTheme.OtherThemes(t);
             if (record == null) t.Note = File.Exists(file) ? "Your own copy of this theme is backed up first." : others > 0 ? OthersNote(others, t) : "";
@@ -94,7 +83,15 @@ namespace DiscordGlass.Core
         {
             EnsureTheme();
             List<Outcome> results = Each(targets, closeRunning, InstallOne);
-            if (results.Any(r => r.Ok)) SettleIn();
+            if (results.Any(r => r.Ok))
+            {
+                try { SettleIn(); }
+                catch (Exception e) when (e is InvalidOperationException or IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+                {
+                    _log.Write("could not settle in: " + e);
+                    results.Add(new Outcome(Project.Name, false, "The theme is on, but it will not update by itself. " + e.Message));
+                }
+            }
             LeaveFormer();
             return results;
         });
@@ -229,13 +226,13 @@ namespace DiscordGlass.Core
         public void Background()
         {
             if (State.Targets.Count == 0) { _task?.Remove(); return; }
-            if (State.AutoUpdate) TryOnline(() => Update(scheduled: true));
             Locked(() =>
             {
-                var broken = Scan().Where(t => t.Kind == TargetKind.Stock && t.Status == TargetStatus.NeedsRepair && Record(t) != null && Programs.RunningFrom(t.ProcessFolders).Count == 0).ToList();
+                var broken = Scan().Where(t => t.Kind == TargetKind.Stock && t.Status == TargetStatus.NeedsRepair && Record(t) != null && (ChangesWhileOpen || Programs.RunningFrom(t.ProcessFolders).Count == 0)).ToList();
                 if (broken.Count > 0) TryOnline(EnsureTheme);
                 return Each(broken, false, InstallOne);
             });
+            if (State.AutoUpdate && UpdateIsDue) TryOnline(() => Update(scheduled: true)); // last: a slow download must not hold up a repair
         }
 
         private void TryOnline(Action action)
@@ -260,7 +257,7 @@ namespace DiscordGlass.Core
         /// <summary>One change at a time, and on the newest state: the window and the update task may both be running.</summary>
         private T Locked<T>(Func<T> change)
         {
-            using var mutex = new Mutex(false, "DiscordGlass-" + _places.Home.ToLowerInvariant().Replace('\\', '/'));
+            using var mutex = new Mutex(false, LockName);
             if (!TryEnter(mutex)) throw new InvalidOperationException("Another copy of this program is busy. Try again in a moment.");
             try
             {
@@ -277,7 +274,7 @@ namespace DiscordGlass.Core
             try
             {
                 if (closeRunning) Programs.Close(target.ProcessFolders);
-                if (Programs.RunningFrom(target.ProcessFolders).Count > 0) return new Outcome(target.Title, false, "Close it first, also in the tray next to the clock.");
+                if (!ChangesWhileOpen && Programs.RunningFrom(target.ProcessFolders).Count > 0) return new Outcome(target.Title, false, "Close it first, also in the tray next to the clock.");
                 string message = action(target);
                 _log.Write($"{target.Id}: {message}");
                 return new Outcome(target.Title, true, message);
@@ -294,33 +291,6 @@ namespace DiscordGlass.Core
             try { return mutex.WaitOne(TimeSpan.FromSeconds(15)); }
             catch (AbandonedMutexException) { return true; }
         }
-
-        /// <summary>Keeps a copy of the program for the update task, and a Start menu entry to open it again.</summary>
-        private void SettleIn()
-        {
-            string self = Assembly.GetExecutingAssembly().Location;
-            if (!string.Equals(self, _places.InstalledExe, StringComparison.OrdinalIgnoreCase)) File.Copy(self, _places.InstalledExe, overwrite: true);
-            Shortcut.Create(_places.StartMenuShortcut, _places.InstalledExe);
-            _task?.Create();
-        }
-
-        private void RemoveSelf()
-        {
-            _task?.Remove();
-            if (File.Exists(_places.StartMenuShortcut)) File.Delete(_places.StartMenuShortcut);
-            State = new State();
-            string self = Assembly.GetExecutingAssembly().Location;
-            bool runsFromHome = self.StartsWith(_places.Home + "\\", StringComparison.OrdinalIgnoreCase);
-            if (runsFromHome)
-            {
-                File.Delete(_places.StateFile);
-                AppDomain.CurrentDomain.ProcessExit += (_, _) => DeleteHomeAfterExit();
-            }
-            else if (Directory.Exists(_places.Home)) Directory.Delete(_places.Home, true);
-        }
-
-        /// <summary>A running exe cannot delete itself, so cmd does it a moment later, unless the theme was installed again by then.</summary>
-        internal Process DeleteHomeAfterExit() => Process.Start(new ProcessStartInfo("cmd.exe", $"/c ping -n 3 127.0.0.1 >nul & if not exist \"{_places.StateFile}\" rmdir /s /q \"{_places.Home}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
 
         /// <summary>A Discord goes by its folder: its id and what runs in it can change. BetterDiscord's channels share a folder, so mods go by both.</summary>
         private TargetRecord? Record(Target t) => Find(State, t);
