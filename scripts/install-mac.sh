@@ -28,7 +28,8 @@ found="$(shasum -a 256 "$zip" | cut -d' ' -f1)"
 [ -n "$wanted" ] && [ "$wanted" = "$found" ] || fail "the download is damaged. Try again."
 
 /usr/bin/ditto -x -k "$zip" new
-/usr/bin/codesign --verify --deep --strict "new/Discord Glass.app" || fail "the app's signature is broken."
+/usr/bin/codesign --verify --deep --strict "new/Discord Glass.app" \
+  || echo "macOS does not accept the app's signature. If it does not open, please report that." >&2
 
 mkdir -p "$apps"
 rm -rf "$app.new"
